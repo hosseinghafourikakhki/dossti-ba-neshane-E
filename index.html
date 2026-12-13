@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دوستی با صدای «ای»</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Vazirmatn","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;
+ background:linear-gradient(160deg,#fff3c4,#ffd6e8 55%,#c9ecff);color:#3b2a63;user-select:none;-webkit-user-select:none}
+#wrap{max-width:540px;margin:0 auto;padding:12px 14px 28px}
+h1{margin:4px 0 8px;font-size:24px;text-align:center;color:#e0457b}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700;
+ background:#fff;border-radius:18px;padding:8px 14px;box-shadow:0 3px 0 #f3c1d6}
+.prog{height:10px;background:#fff;border-radius:9px;margin:8px 0;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb300,#43a047);transition:width .4s}
+#pic{width:190px;height:190px;margin:8px auto;border-radius:30px;border:5px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+#pic svg{width:100%;height:100%;display:block}
+#word{display:flex;justify-content:center;align-items:center;direction:rtl;min-height:100px;font-size:62px;font-weight:700;line-height:1.5;margin:4px 0}
+.t{white-space:pre}
+.full{color:#2e9e4f;animation:pop .5s}
+.blank{min-width:96px;height:84px;margin:0 4px;border:4px dashed #e0457b;border-radius:20px;background:#fff;
+ display:inline-flex;align-items:center;justify-content:center;font-size:56px;color:#3b2a63}
+.blank.filled{border-style:solid;border-color:#7e57c2}
+.blank.wrong{border-color:#e53935;background:#ffebee;color:#e53935;animation:shake .45s}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.card{height:92px;display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:700;border-radius:22px;
+ background:#fff;border:4px solid #7e57c2;box-shadow:0 5px 0 #b39ddb;cursor:grab;touch-action:none;transition:transform .2s,opacity .2s}
+.card.used{opacity:.3}
+.card.bad{background:#ffcdd2;border-color:#e53935;opacity:.55;pointer-events:none}
+.card.drag{transition:none;z-index:9;position:relative;box-shadow:0 14px 24px rgba(0,0,0,.3);cursor:grabbing}
+#msg{min-height:40px;text-align:center;font-size:23px;font-weight:700}
+#msg.ok{color:#2e9e4f}#msg.no{color:#e65100}
+.btns{display:flex;justify-content:center;gap:26px;margin-top:6px}
+.btn{width:92px;height:92px;border-radius:50%;border:0;font-size:46px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit}
+#ok{background:#43a047;box-shadow:0 6px 0 #2e7d32}
+#next{background:#ff9800;box-shadow:0 6px 0 #e65100;direction:ltr}
+.btn:disabled{filter:grayscale(1);opacity:.35;cursor:default}
+.btn:active:not(:disabled){transform:translateY(4px)}
+[hidden]{display:none!important}
+.ph{color:#7e57c2}
+.ph.wrong{color:#e53935}
+#start{text-align:center;padding-top:30px}
+.rain{font-size:60px}
+.hero{font-size:42px;line-height:1.5;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0}
+.chips span{background:#fff;border:3px solid #7e57c2;border-radius:16px;padding:4px 16px;font-size:34px;font-weight:700}
+#start p{font-size:24px;font-weight:700}
+#go{margin-top:14px;padding:18px 44px;font-size:32px;font-family:inherit;font-weight:700;border:0;border-radius:44px;background:#43a047;color:#fff;box-shadow:0 7px 0 #2e7d32;cursor:pointer}
+#end{text-align:center;padding-top:20px}
+#end .big{font-size:90px}#end p{font-size:26px;font-weight:700;margin:8px 0}
+#again{margin-top:16px;padding:16px 34px;font-size:28px;font-family:inherit;font-weight:700;border:0;border-radius:40px;background:#e0457b;color:#fff;box-shadow:0 6px 0 #a02b57;cursor:pointer}
+.fx{position:fixed;top:-40px;font-size:34px;pointer-events:none;animation:fall 1.6s ease-in forwards;z-index:20}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.6}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(max-width:380px){#word{font-size:50px}.card{font-size:42px;height:80px}#pic{width:160px;height:160px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap">
+ <div id="start">
+  <div class="rain">📚 🌈 ✏️</div>
+  <h1 class="hero">دوستی با صدای «ای»</h1>
+  <div class="chips"><span>بی</span><span>دی</span><span>می</span><span>سی</span><span>تی</span><span>ری</span><span>نی</span></div>
+  <p>کلمه رو با ترکیب درست کامل کن!</p>
+  <button id="go">شروع بازی</button>
+ </div>
+ <div id="game" hidden>
+  <div class="bar"><span id="qn"></span><span id="sc"></span></div>
+  <div class="prog"><i id="pg"></i></div>
+  <div id="pic"></div>
+  <div id="word"></div>
+  <div id="opts"></div>
+  <div id="msg"></div>
+  <div class="btns">
+   <button class="btn" id="ok" aria-label="ثبت پاسخ">✓</button>
+   <button class="btn" id="next" aria-label="سؤال بعد">&lt;&lt;</button>
+  </div>
+ </div>
+ <div id="end" hidden>
+  <div class="big">🏆</div>
+  <p>آفرین! همه سؤال‌ها تمام شد!</p>
+  <p id="fin1"></p><p id="fin2"></p>
+  <button id="again">شروع دوباره 🔄</button>
+ </div>
+</div>
+
+<script>
+/* ---------- ابزارهای رسم SVG (همه‌چیز داخل همین فایل، بدون فایل بیرونی) ---------- */
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,
+ R=(x,y,w,h,f,q=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,
+ E=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`,
+ P=(d,f='none',s='none',w=3)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
+ F=(x,y,m=1)=>C(x-6,y,2.2,'#333')+C(x+6,y,2.2,'#333')+P(`M${x-5} ${y+7}q5 ${m*5} 10 0`,'none','#333',2),
+ G=(x,y)=>`<circle cx="${x}" cy="${y}" r="8" fill="#fff" fill-opacity=".5" stroke="#5d4037" stroke-width="2"/>`,
+ SK='#ffd5a8',HEART='M50 22c-6-10-18 0-10 8l10 10 10-10c8-8-4-18-10-8Z';
+
+/* ---------- بانک کلمات (دقیقاً ۳۳ کلمه) ----------
+   هر ترکیب قابل‌حذف داخل { } است؛ علامت + یعنی ترکیب از نوع «یـ» (متصل به حرف بعد) */
+const BANK=[
+["{بی+}مار",R(6,64,88,20,'#8d6e63')+R(10,52,28,14,'#fff',5)+C(26,50,12,SK)+F(26,51,-1)+R(34,58,56,16,'#ff7aa2',6)+R(70,10,22,22,'#fff')+P('M81 13v16M73 21h16','none','#e53935',5)],
+["دور{بی+}ن",P('M16 14h22l8 22v44q0 10-10 10H18q-10 0-10-10V36Z','#37474f')+P('M84 14H62l-8 22v44q0 10 10 10h18q10 0 10-10V36Z','#37474f')+R(16,6,22,12,'#78909c',4)+R(62,6,22,12,'#78909c',4)+R(42,44,16,16,'#546e7a',3)+C(50,32,7,'#ffca28')+C(27,68,15,'#4fc3f7')+C(27,68,9,'#0277bd')+C(22,63,3.5,'#fff')+C(73,68,15,'#4fc3f7')+C(73,68,9,'#0277bd')+C(68,63,3.5,'#fff')],
+["نا{بی+}نا",C(40,26,12,SK)+R(29,22,22,7,'#222',3)+R(28,40,24,34,'#ff9f43',8)+R(30,72,8,20,'#34495e')+R(42,72,8,20,'#34495e')+P('M50 48L64 38','none',SK,6)+P('M62 36L72 92','none','#d32f2f',6)+P('M62 36L72 92','none','#fff',2)],
+["{دی+}دَن",E(50,50,40,24,'#fff')+C(50,50,17,'#42a5f5')+C(50,50,8,'#111')+C(45,45,3.5,'#fff')+P('M10 50Q50 10 90 50','none','#333',4)+P('M10 50Q50 90 90 50','none','#333',4)+P('M30 24l-4-8M50 18v-9M70 24l4-8','none','#333',3)],
+["{می+}ز",R(8,34,84,12,'#a1662f',4)+R(16,46,9,44,'#7b4a1e',2)+R(75,46,9,44,'#7b4a1e',2)+R(58,16,16,18,'#ffca28',3)+C(30,28,6,'#ef5350')],
+["اَ{می+}ن",C(50,42,24,SK)+P('M26 40Q28 12 50 14Q72 12 74 40Q60 26 50 28Q38 26 26 40Z','#4e342e')+F(50,46,1)+C(36,54,4,'#ffab91')+C(64,54,4,'#ffab91')+R(26,68,48,28,'#26a69a',12)],
+["{سی+}ب",E(50,62,32,26,'#e53935')+C(38,52,22,'#e53935')+C(62,52,22,'#e53935')+P('M50 34Q50 20 56 10','none','#6d4c41',4)+P('M54 22Q70 8 82 22Q66 32 54 22Z','#43a047')+C(32,48,5,'#ff8a80')],
+["سو{سی+}س",E(50,80,44,10,'#eceff1')+R(10,36,80,20,'#c0392b',10)+R(10,58,80,20,'#d9541e',10)+P('M16 46l8-6 8 12 8-12 8 12 8-12 8 12 8-12 8 12','none','#fdd835',2.5)],
+["{سی+}ر",P('M50 12Q54 28 70 40Q86 56 74 80Q50 96 26 80Q14 56 30 40Q46 28 50 12Z','#f5f0e6','#bbb',2)+P('M50 20Q40 56 42 86M50 20Q60 56 58 86M38 36Q28 60 36 82','none','#cfc8b8',2)+P('M44 90v6M50 90v8M56 90v6','none','#8d6e63',2)],
+["{تی+}ر",C(40,62,30,'#e53935')+C(40,62,21,'#fff')+C(40,62,11,'#e53935')+P('M40 62L88 14','none','#6d4c41',4)+P('M88 14l-9 2 7 7zM80 22l-9 2 7 7z','#43a047')],
+["آس{تی+}ن",P('M34 14L10 34l12 14 10-8v48h36V40l10 8 12-14L66 14Q50 28 34 14Z','#42a5f5','#1e88e5',2)+P('M8 37l14 13','none','#ffca28',6)+P('M92 37L78 50','none','#ffca28',6)],
+["با{ری+}د",C(34,38,16,'#b0bec5')+C(54,30,20,'#b0bec5')+C(72,40,15,'#b0bec5')+R(24,40,58,16,'#b0bec5',8)+P('M30 66l-4 12M46 66l-4 12M62 66l-4 12M78 66l-4 12M38 82l-4 10M54 82l-4 10M70 82l-4 10','none','#2196f3',4)],
+["{ری+}سمان",P('M10 70Q30 14 50 56T90 28','none','#a67c52',11)+P('M10 70Q30 14 50 56T90 28','none','#d2a679',6)+C(90,28,6,'#a67c52')],
+["آ{بی}",R(6,6,88,88,'#1e88e5',24)+C(28,28,14,'#64b5f6')+C(72,70,18,'#1565c0')+C(66,24,6,'#90caf9')+C(26,76,8,'#42a5f5')+C(84,40,4,'#bbdefb')+C(44,56,5,'#2196f3')],
+["{بی} {بی}",R(24,74,52,24,'#8e24aa',12)+C(50,14,9,'#cfd8dc')+C(50,50,26,SK)+P('M24 50Q20 20 50 22Q80 20 76 50Q70 34 50 34Q30 34 24 50Z','#cfd8dc')+G(38,50)+G(62,50)+C(38,50,2,'#333')+C(62,50,2,'#333')+P('M46 50h8','none','#5d4037',2)+P('M40 66q10 8 20 0','none','#c62828',3)+C(32,62,4,'#ffab91')+C(68,62,4,'#ffab91')+P('M36 38q4-2 8 0M56 38q4-2 8 0','none','#9e9e9e',1.5)],
+["آبا{دی}",C(80,20,12,'#ffca28')+E(50,98,70,24,'#66bb6a')+R(10,52,34,30,'#ffcc80')+P('M6 54L27 32L48 54Z','#e53935')+R(22,64,10,18,'#8d6e63')+R(60,60,26,22,'#80deea')+P('M56 62L73 44L90 62Z','#8e24aa')+R(48,66,5,16,'#6d4c41')+C(50,60,8,'#2e7d32')],
+["{دی+}{دی}",E(32,52,18,24,'#fff')+E(68,52,18,24,'#fff')+C(36,54,9,'#3f51b5')+C(72,54,9,'#3f51b5')+C(36,54,4,'#111')+C(72,54,4,'#111')+P('M14 24Q32 12 48 24M52 24Q68 12 86 24','none','#333',4)+P('M30 82q20 8 40 0','none','#e53935',3)],
+["گَر{می}",C(40,42,20,'#ffca28')+P('M40 10v8M40 66v8M8 42h8M64 42h8M17 19l6 6M63 19l-6 6M17 65l6-6M63 65l-6-6','none','#ff9800',4)+F(40,44,1)+R(78,10,12,56,'#eceff1',6)+R(81,32,6,34,'#e53935',3)+C(84,74,10,'#e53935')],
+["{سی}",E(50,50,46,40,'#fff3e0')+'<text x="50" y="70" font-size="58" font-weight="700" text-anchor="middle" fill="#e91e63" font-family="Tahoma,sans-serif">۳۰</text>'+C(14,16,6,'#ffca28')+C(88,20,5,'#42a5f5')+C(84,86,6,'#66bb6a')+C(12,84,5,'#ab47bc')],
+["فار{سی}",R(10,8,72,86,'#1e88e5',6)+R(80,8,12,86,'#0d47a1',3)+R(16,14,60,74,'#fff8e1',4)+'<text x="46" y="36" font-size="19" font-weight="700" text-anchor="middle" fill="#e53935" font-family="Tahoma,sans-serif">ا ب پ ت</text><text x="46" y="60" font-size="19" font-weight="700" text-anchor="middle" fill="#1565c0" font-family="Tahoma,sans-serif">ج چ ح د</text><text x="46" y="84" font-size="19" font-weight="700" text-anchor="middle" fill="#2e7d32" font-family="Tahoma,sans-serif">ر ز س ش</text>'],
+["دوس{تی}",R(16,72,28,24,'#ff7043',8)+R(56,72,28,24,'#29b6f6',8)+C(30,54,16,SK)+C(70,54,16,'#ffcc99')+F(30,56,1)+F(70,56,1)+P('M42 82L58 82','none',SK,6)+P(HEART,'#e91e63')],
+["مرد عنکبو{تی}",R(14,50,16,10,'#d32f2f',5)+R(70,50,16,10,'#d32f2f',5)+R(30,48,40,30,'#1e88e5',8)+R(32,78,14,16,'#d32f2f',4)+R(54,78,14,16,'#d32f2f',4)+C(50,28,19,'#d32f2f')+P('M50 10v36M33 28h34M38 14l24 28M62 14L38 42','none','#7f0000',1.5)+E(42,28,6,4,'#fff')+E(58,28,6,4,'#fff')+C(50,62,5,'#111')],
+["روسَ{ری}",C(50,54,24,SK)+P('M22 58Q18 12 50 12Q82 12 78 58Q74 34 50 32Q26 34 22 58Z','#ec407a')+P('M24 62Q28 88 50 92Q72 88 76 62Q70 76 50 76Q30 76 24 62Z','#ec407a')+F(50,56,1)+C(38,22,3,'#fff')+C(60,20,3,'#fff')+C(30,40,3,'#fff')+C(70,40,3,'#fff')],
+["بَربَ{ری}",P('M26 26h48q22 0 22 24t-22 24H26Q4 74 4 50t22-24Z','#dca45a','#a8672a',3)+P('M16 38q34-4 68 0M12 46q38-4 76 0M12 54q38 4 76 0M16 62q34 4 68 0','none','#a8672a',3)+P('M16 41q34-4 68 0M12 49q38-4 76 0M12 57q38 4 76 0M16 65q34 4 68 0','none','#f2cb82',2)+[[24,43],[40,51],[58,42],[72,50],[30,59],[50,58],[66,60],[78,43],[20,51],[44,44]].map(([x,y])=>E(x,y,2.2,1.2,'#fff8e1')).join('')],
+["دامدا{ری}",R(0,88,100,12,'#66bb6a',0)+R(10,38,80,52,'#c62828',2)+P('M2 42L50 8l48 34Z','#8d2a2a','#5d1a1a',2)+C(50,26,6,'#ffe082')+R(26,50,48,40,'#4e342e',2)+P('M26 90V50h48v40','none','#fff',3)+E(34,66,7,4,'#fff')+E(66,66,7,4,'#fff')+P('M43 62l-3-8M57 62l3-8','none','#ffe9a8',3)+C(50,74,13,'#fff')+C(57,69,4,'#333')+E(50,82,8,5,'#f8bbd0')+C(44,72,2,'#111')+C(56,74,2,'#111')+R(30,86,40,4,'#fff',0)],
+["بَستَ{نی}",P('M30 50L50 94L70 50Z','#e6a85c')+P('M38 62h24M43 76h14','none','#c88a3c',2)+C(50,44,22,'#f48fb1')+C(50,24,16,'#795548')+C(50,8,5,'#e53935')],
+["{نی+}رو",R(6,24,88,6,'#555',2)+R(10,12,8,30,'#222',2)+R(82,12,8,30,'#222',2)+P('M36 58L26 28M64 58L74 28','none',SK,7)+C(50,44,10,SK)+F(50,45,1)+R(36,54,28,22,'#ef5350',8)+R(38,74,9,20,'#37474f')+R(53,74,9,20,'#37474f')],
+["{نی+}مکَت",R(12,26,76,8,'#8d6e63')+R(12,38,76,8,'#8d6e63')+R(8,58,84,10,'#a1887f')+R(16,68,7,24,'#444')+R(77,68,7,24,'#444')+R(14,26,6,34,'#6d4c41')+R(80,26,6,34,'#6d4c41')+C(86,12,8,'#ffca28')],
+["{نی} {نی}",R(8,60,84,32,'#81d4fa',10)+C(50,44,20,SK)+P('M44 26q6-8 12 0','none','#6d4c41',3)+F(50,46,1)+C(36,52,4,'#ffab91')+C(64,52,4,'#ffab91')+R(76,38,12,24,'#fff',4)+R(78,32,8,7,'#ff7aa2')+R(14,72,72,6,'#4fc3f7',3)],
+["{می} دانَد",C(44,62,22,SK)+P('M22 58Q22 34 44 36Q66 34 66 58Q54 46 44 48Q32 46 22 58Z','#4e342e')+F(44,64,1)+R(24,84,40,14,'#29b6f6',6)+C(78,26,14,'#ffee58')+R(72,38,12,8,'#9e9e9e',2)+P('M78 2v4M62 8l3 3M94 8l-3 3M58 26h4M94 26h-4','none','#ff9800',3)],
+["{می} دوزَد",R(8,48,84,44,'#ffb74d',6)+P('M16 72h10M32 72h10M48 72h10M64 72h10','none','#e53935',3)+P('M74 12L56 70','none','#cfd8dc',4)+C(74,12,3,'#90a4ae')+P('M74 12Q98 18 86 44T58 66','none','#e53935',2.5)+C(24,20,12,SK)+F(24,21,1)+P('M12 18Q14 4 24 6Q36 4 36 18Q30 10 24 11Q18 10 12 18Z','#4e342e')+R(10,32,28,20,'#ab47bc',8)+P('M34 42L65 40','none',SK,6)+C(65,40,4,SK)],
+["{می} تَرسَد",C(50,52,32,SK)+P('M20 38Q50 -2 80 38Q50 24 20 38Z','#4e342e')+C(38,46,8,'#fff')+C(62,46,8,'#fff')+C(38,47,3,'#111')+C(62,47,3,'#111')+E(50,70,8,10,'#5d4037')+P('M28 32l12 4M72 32l-12 4','none','#333',3)+C(16,64,9,SK)+C(84,64,9,SK)+P('M82 14q5 9 0 12q-5-3 0-12','#4fc3f7')],
+["{می} سازَد",R(10,62,26,12,'#e57373',2)+R(38,62,26,12,'#ef5350',2)+R(66,62,24,12,'#e57373',2)+R(10,76,12,12,'#ef5350',2)+R(24,76,26,12,'#e57373',2)+R(52,76,26,12,'#ef5350',2)+C(24,34,12,SK)+F(24,35,1)+P('M10 30Q24 6 38 30Z','#ffca28')+R(10,44,28,14,'#ff9800',5)+P('M64 42L78 20','none','#8d6e63',6)+R(62,10,28,12,'#607d8b',3)]
+];
+
+/* ---------- ۱۴ ترکیب بازی ---------- */
+const TAT='\u0640', ZWJ='\u200D', ZWNJ='\u200C', FA=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const LETTERS=['ب','د','م','س','ت','ر','ن'];
+const COMBOS=LETTERS.flatMap(x=>[x+'ی'+TAT,x+'ی']);
+const OKS=['آفرین! 🎉','عالی بود! ⭐','دمت گرم قهرمان! 🌟','چه خوب! 👏','بارک‌الله! 🥳'];
+const NOS=['اشکال نداره، دوباره امتحان کن 💪','نزدیک بودی! یه بار دیگه 😊','یکی دیگه رو امتحان کن 🌈'];
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=BANK.length;
+let order,idx,score,good,locked,placed,wrongs,ans,full,joinNext,pre,post;
+
+function start(){order=shuffle(BANK.map((_,i)=>i));idx=0;score=0;good=0;$('start').hidden=true;$('end').hidden=true;$('game').hidden=false;show()}
+
+function show(){
+ const k=order[idx],[spec,svg]=BANK[k];
+ const tk=spec.split(/(\{[^}]+\})/).filter(Boolean).map(s=>s[0]=='{'?{c:1,t:s.slice(1,-1).replace('+',''),j:s.includes('+')}:{t:s});
+ const cs=tk.map((x,i)=>x.c?i:-1).filter(i=>i>=0), ci=cs[Math.random()*cs.length|0], c=tk[ci];
+ full=tk.map(x=>x.t).join('');
+ pre=tk.slice(0,ci).map(x=>x.t).join(''); post=tk.slice(ci+1).map(x=>x.t).join('');
+ ans=c.t+(c.j?TAT:''); joinNext=c.j;
+ locked=false;placed=null;wrongs=0;
+ $('pic').style.background=`hsl(${k*37%360},85%,90%)`;
+ $('pic').innerHTML=`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+ renderWord();
+ const opts=shuffle([ans,...shuffle(COMBOS.filter(x=>x!==ans)).slice(0,3)]);
+ $('opts').innerHTML=opts.map(o=>`<div class="card" data-l="${o}">${o}</div>`).join('');
+ document.querySelectorAll('.card').forEach(cd=>cd.addEventListener('pointerdown',e=>drag(e,cd)));
+ $('msg').textContent='';$('msg').className='';
+ $('ok').disabled=true;$('next').disabled=true;head();
+}
+function head(){$('qn').textContent=`سؤال ${FA(idx+1)} از ${FA(N)}`;$('sc').textContent=`⭐ ${FA(score)}  ✔ ${FA(good)}`;$('pg').style.width=(idx/N*100)+'%'}
+
+/* نمایش کلمه: کادر خالی، یا کلمه‌ی کامل با ترکیب انتخاب‌شده (حروف به‌هم متصل می‌شوند).
+   ZWJ = اتصال به حرف بعد (ترکیب «یـ»)، ZWNJ = جدا از حرف بعد (ترکیب «ی» پایانی) */
+function renderWord(){
+ const w=$('word');
+ if(!placed){
+  w.innerHTML=`<span class="t">${pre}${/\S$/.test(pre)?ZWJ:''}</span><span id="blank" class="blank"></span><span class="t">${(joinNext&&/^\S/.test(post)?ZWJ:'')+post}</span>`;
+ }else{
+  const t=placed.replace(TAT,''),j=placed.includes(TAT);
+  w.innerHTML=`<span class="t">${pre}<span class="ph" id="ph">${t}${j?ZWJ:ZWNJ}</span>${post}</span>`;
+ }
+}
+function setPlaced(l){
+ placed=l;renderWord();
+ document.querySelectorAll('.card').forEach(c=>c.classList.toggle('used',!!l&&c.dataset.l===l));
+ $('ok').disabled=!l||locked;$('msg').textContent='';
+}
+
+/* کشیدن با Pointer Events (ماوس، لمس و قلم) */
+function drag(e,card){
+ if(locked||card.classList.contains('bad'))return;
+ e.preventDefault();card.setPointerCapture(e.pointerId);
+ const sx=e.clientX,sy=e.clientY;let moved=false;card.classList.add('drag');
+ const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>8)moved=true;card.style.transform=`translate(${dx}px,${dy}px) scale(1.1)`};
+ const up=ev=>{
+  card.removeEventListener('pointermove',mv);card.removeEventListener('pointerup',up);card.removeEventListener('pointercancel',up);
+  card.classList.remove('drag');card.style.transform='';
+  const b=$('word').getBoundingClientRect();
+  const over=ev.clientX>b.left-24&&ev.clientX<b.right+24&&ev.clientY>b.top-24&&ev.clientY<b.bottom+24;
+  if(over&&moved)setPlaced(card.dataset.l);
+ };
+ card.addEventListener('pointermove',mv);card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+}
+
+function submit(){
+ if(!placed||locked)return;
+ const m=$('msg');
+ if(placed===ans){
+  locked=true;
+  if(wrongs==0){score+=10;good++}else score+=5;
+  $('word').innerHTML=`<span class="t full">${full}</span>`;
+  m.textContent=OKS[Math.random()*OKS.length|0];m.className='ok';
+  $('ok').disabled=true;$('next').disabled=false;
+  document.querySelectorAll('.card').forEach(c=>{if(c.dataset.l!==ans)c.style.opacity=.3;else c.style.background='#c8f7d0'});
+  confetti();head();
+ }else{
+  wrongs++;const bad=placed;
+  const ph=$('ph');if(ph)ph.classList.add('wrong');
+  document.querySelectorAll('.card').forEach(c=>{if(c.dataset.l===bad){c.classList.remove('used');c.classList.add('bad')}});
+  m.textContent=NOS[Math.random()*NOS.length|0];m.className='no';$('ok').disabled=true;
+  setTimeout(()=>{if(!locked){setPlaced(null);m.textContent=NOS[wrongs%NOS.length];m.className='no'}},900);
+ }
+}
+function confetti(){
+ const em=['⭐','🎈','🌟','🎉','💖','🍀'];
+ for(let i=0;i<16;i++){const s=document.createElement('span');s.className='fx';s.textContent=em[i%em.length];
+  s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2200)}
+}
+function next(){
+ if(!locked)return;idx++;
+ if(idx>=N){$('game').hidden=true;$('end').hidden=false;
+  $('fin1').textContent=`پاسخ درست از بار اول: ${FA(good)} از ${FA(N)}`;$('fin2').textContent=`امتیاز تو: ⭐ ${FA(score)}`;confetti()}
+ else show();
+}
+$('ok').onclick=submit;$('next').onclick=next;$('again').onclick=start;$('go').onclick=start;
+$('word').onclick=()=>{if(!locked&&placed)setPlaced(null)};
+</script>
+</body>
+</html>
